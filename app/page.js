@@ -1,13 +1,20 @@
 import Link from 'next/link'
 import { CLIENT_FEE_PERCENT, TEAM_COMMISSION_PERCENT } from '@/lib/payments/money'
-import { FOCUS, focusSlug } from '@/lib/site'
+import { FOCUS, focusSlug, SITE_URL } from '@/lib/site'
 import './home.css'
 
 export const metadata = {
   title: 'Hire a Freelancer Team — CollabLance',
   description:
     'Post a project and hire a ready-made team of freelancers — designers, developers and writers who already work together.',
+  alternates: { canonical: '/' },
 }
+
+// Tells Google what CollabLance is: the name it shows, and the logo and site link
+const JSON_LD = JSON.stringify([
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'CollabLance', url: SITE_URL, logo: `${SITE_URL}/icon.svg` },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'CollabLance', url: SITE_URL },
+]).replace(/</g, '\\u003c')
 
 const rupees = (n) => `₹${n.toLocaleString('en-IN')}`
 const EXAMPLE = 10000
@@ -50,6 +57,7 @@ export default function HomePage() {
 
   return (
     <div className="home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
       {/* Hero */}
       <section className="home-band home-band--surface" id="hero">
         <div className="container home-hero">

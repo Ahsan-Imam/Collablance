@@ -7,6 +7,7 @@ export const metadata = {
   title: 'For Freelancers — CollabLance',
   description:
     'Form freelancer teams, pitch clients together, and agree payment splits before work starts.',
+  alternates: { canonical: '/for-freelancers' },
 }
 
 const FEATURES = [
