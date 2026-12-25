@@ -100,7 +100,7 @@ Must include:
   - Functional: user preferences, language
   - Analytics: page views, feature usage 
     (use privacy-friendly analytics only — 
-    Plausible or Umami, not Google Analytics)
+    Vercel Web Analytics, not Google Analytics)
   - No advertising or tracking cookies
 - Cookie consent banner on first visit
 - Option to accept essential only or all cookies

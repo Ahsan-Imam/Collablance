@@ -1,29 +1,21 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 
-const DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN
-
-// Plausible (privacy-friendly, per guardrail.md). Loads only after the visitor
-// chose "Accept All" in the cookie banner, and only if a domain is configured.
+// Vercel Web Analytics (cookieless, privacy-friendly). Loads only after the
+// visitor chose "Accept All" in the cookie banner, matching the cookie policy.
 export default function Analytics() {
+  const [allowed, setAllowed] = useState(false)
+
   useEffect(() => {
-    if (!DOMAIN) return
-    const load = () => {
-      if (document.getElementById('plausible-script')) return
-      let level = null
-      try { level = JSON.parse(localStorage.getItem('cl_cookie_consent'))?.level } catch {}
-      if (level !== 'all') return
-      const script = document.createElement('script')
-      script.id = 'plausible-script'
-      script.defer = true
-      script.dataset.domain = DOMAIN
-      script.src = 'https://plausible.io/js/script.js'
-      document.head.appendChild(script)
+    const check = () => {
+      try { setAllowed(JSON.parse(localStorage.getItem('cl_cookie_consent'))?.level === 'all') } catch {}
     }
-    load()
-    window.addEventListener('cookie-consent-granted', load)
-    return () => window.removeEventListener('cookie-consent-granted', load)
+    check()
+    window.addEventListener('cookie-consent-granted', check)
+    return () => window.removeEventListener('cookie-consent-granted', check)
   }, [])
-  return null
+
+  return allowed ? <VercelAnalytics /> : null
 }

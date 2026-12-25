@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <>
       <div className="legal-header">
-        <p className="legal-updated">Last updated: November 2026</p>
+        <p className="legal-updated">Last updated: December 2026</p>
         <h1 className="legal-title">Privacy Policy</h1>
         <p className="legal-subtitle">
           We take your privacy seriously. This policy explains what data we collect, 
@@ -51,6 +51,7 @@ export default function PrivacyPage() {
             <li><strong>Chroma:</strong> Stores that numeric form, with record IDs, to power semantic search and team matching. The original text stays in our database</li>
             <li><strong>Anthropic (via Vercel AI Gateway):</strong> May be used in place of Google for AI features</li>
             <li><strong>Resend:</strong> For sending notification emails to your email address</li>
+            <li><strong>Vercel:</strong> Hosts the website. If you choose &quot;Accept All&quot; on the cookie banner, Vercel Web Analytics records anonymous page views (page, referrer, country, device type) without cookies</li>
           </ul>
           <div className="legal-highlight">
             We never sell your data to third parties. Ever. No exceptions.

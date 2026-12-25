@@ -7,7 +7,7 @@ export default function CookiesPage() {
   return (
     <>
       <div className="legal-header">
-        <p className="legal-updated">Last updated: October 2024</p>
+        <p className="legal-updated">Last updated: December 2026</p>
         <h1 className="legal-title">Cookie Policy</h1>
         <p className="legal-subtitle">
           We use cookies to make CollabLance work and to understand how we can improve. 
@@ -49,9 +49,10 @@ export default function CookiesPage() {
             <li><strong>Feature usage:</strong> Which features are used and how often</li>
           </ul>
           <div className="legal-highlight">
-            We use privacy-friendly analytics only (such as Plausible or Umami). 
-            We do not use Google Analytics. Analytics cookies are loaded only if 
-            you choose &quot;Accept All&quot; on our cookie consent banner.
+            We use privacy-friendly analytics only: Vercel Web Analytics, which 
+            does not set cookies or track you across websites. We do not use Google 
+            Analytics. Analytics load only if you choose &quot;Accept All&quot; on our 
+            cookie consent banner.
           </div>
 
           <h3>Advertising / Tracking Cookies</h3>
