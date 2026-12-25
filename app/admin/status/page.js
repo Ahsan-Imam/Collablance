@@ -48,10 +48,13 @@ export default async function StatusPage() {
       fix: 'Set GEMINI_API_KEY plus CHROMA_API_KEY (or CHROMA_URL), CHROMA_TENANT, CHROMA_DATABASE',
     },
     {
+      // Can't be read from env: Web Analytics is switched on in the Vercel dashboard
       name: 'Analytics',
-      on: set('NEXT_PUBLIC_PLAUSIBLE_DOMAIN'),
-      detail: set('NEXT_PUBLIC_PLAUSIBLE_DOMAIN') ? `Plausible: ${process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}` : 'Off',
-      fix: 'Set NEXT_PUBLIC_PLAUSIBLE_DOMAIN=collablance.vercel.app (Plausible account needed)',
+      on: !!process.env.VERCEL,
+      detail: process.env.VERCEL
+        ? 'Vercel Web Analytics, after "Accept All". Check it is enabled in Vercel → Project → Analytics'
+        : 'Off when not running on Vercel',
+      fix: 'Deploy on Vercel and enable Web Analytics in the project dashboard',
     },
   ]
 
