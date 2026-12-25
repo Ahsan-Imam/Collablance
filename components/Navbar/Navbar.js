@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { addRole, switchRole, ROLE_CHANGED_EVENT, ROLE_HOME } from '@/lib/roles'
 import Icon from '@/components/Icon/Icon'
+import LogoutDialog from '@/components/LogoutDialog/LogoutDialog'
 import './Navbar.css'
 
 export default function Navbar() {
@@ -18,6 +19,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [lastPathname, setLastPathname] = useState(null)
   const [pendingInvites, setPendingInvites] = useState(0)
+  const [logout, setLogout] = useState({ open: false, busy: false, error: '' })
   const pathname = usePathname()
   const router = useRouter()
 
@@ -94,10 +96,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleLogout = async () => {
-    if (!confirm('Log out of CollabLance?')) return
-    const supabase = createClient()
-    await supabase.auth.signOut()
+  // scope 'local' = this device only; 'global' = every device (Supabase's default)
+  const handleLogout = async (scope) => {
+    setLogout({ open: true, busy: true, error: '' })
+    const { error } = await createClient().auth.signOut({ scope })
+    if (error) {
+      setLogout({ open: true, busy: false, error: 'Couldn’t log out. Check your connection and try again.' })
+      return
+    }
+    setLogout({ open: false, busy: false, error: '' })
     setUser(null)
     router.push('/')
     router.refresh()
@@ -188,7 +195,7 @@ export default function Navbar() {
                     {user.email?.[0]?.toUpperCase() || 'U'}
                   </span>
                 </Link>
-                <button onClick={handleLogout} className="btn btn--ghost btn--sm" id="nav-logout">
+                <button onClick={() => setLogout({ open: true, busy: false, error: '' })} className="btn btn--ghost btn--sm" id="nav-logout" aria-haspopup="dialog">
                   Log out
                 </button>
               </div>
@@ -234,6 +241,15 @@ export default function Navbar() {
           <span className={`navbar__burger-line ${menuOpen ? 'navbar__burger-line--open' : ''}`} />
         </button>
       </div>
+      <LogoutDialog
+        open={logout.open}
+        busy={logout.busy}
+        error={logout.error}
+        email={user?.email}
+        role={role}
+        onCancel={() => setLogout({ open: false, busy: false, error: '' })}
+        onConfirm={handleLogout}
+      />
     </header>
   )
 }
