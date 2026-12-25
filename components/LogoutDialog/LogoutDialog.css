@@ -1,0 +1,71 @@
+/* Padding lives on the body so a click on the dialog element itself is a backdrop click */
+.logout-dialog {
+  padding: 0;
+  border: 1.5px solid var(--cl-border);
+  border-radius: var(--radius-xl);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  width: min(400px, calc(100vw - 2rem));
+  margin: auto;
+}
+
+.logout-dialog::backdrop {
+  background: rgb(15 23 42 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.logout-dialog[open] { animation: logout-dialog-in 160ms ease-out; }
+
+@keyframes logout-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logout-dialog[open] { animation: none; }
+}
+
+.logout-dialog__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
+.logout-dialog__icon { color: var(--cl-primary-600); }
+.logout-dialog__title { font-size: 1.25rem; }
+
+.logout-dialog__who {
+  color: var(--cl-text-secondary);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.logout-dialog__who strong { color: var(--cl-text); }
+
+.logout-dialog__error { color: #b91c1c; font-size: 0.875rem; }
+
+.logout-dialog__actions {
+  display: flex;
+  gap: var(--space-sm);
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+.logout-dialog__actions .btn { flex: 1; }
+
+.logout-dialog__all {
+  margin-top: var(--space-xs);
+  padding: var(--space-xs);
+  background: none;
+  border: none;
+  color: var(--cl-text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.logout-dialog__all:hover { color: var(--cl-text); }
+.logout-dialog__all:disabled { cursor: default; opacity: 0.6; }
