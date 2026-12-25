@@ -28,13 +28,15 @@ export const metadata = {
     "freelancing platform",
     "team freelancing",
   ],
+  // No title or description here, so each page's own fill its link preview
   openGraph: {
-    title: "CollabLance — Freelancer Teams, Better Together",
-    description:
-      "Form freelancer teams, pitch clients together, and agree payment splits before work starts.",
+    siteName: "CollabLance",
     type: "website",
     locale: "en_IN",
   },
+  twitter: { card: "summary_large_image" },
+  // Google Search Console ownership check; public by design
+  verification: { google: "DOlpBNiwG-xqkXMQy-gpC0mQkaiLHrwGoPKbxBUkWls" },
 };
 
 export default function RootLayout({ children }) {
