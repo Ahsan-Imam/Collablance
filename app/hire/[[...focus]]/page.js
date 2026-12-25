@@ -99,9 +99,9 @@ export default async function HirePage({ params, searchParams }) {
         )}
 
         {examples.length > 0 && (
-          <section className="example-teams" aria-labelledby="example-teams-title">
-            <h2 id="example-teams-title" className="example-teams__title">Example teams</h2>
-            <p className="example-teams__note">
+          <section className="examples" aria-labelledby="example-teams-title">
+            <h2 id="example-teams-title" className="examples__title">Example teams</h2>
+            <p className="examples__note">
               Samples showing what a team profile looks like. They aren&apos;t real teams and can&apos;t be hired.
             </p>
             <div className="collectives-grid">

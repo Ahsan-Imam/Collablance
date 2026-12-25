@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { escapeLike } from '@/lib/search'
 import ProjectCard from '@/components/ProjectCard/ProjectCard'
+import { EXAMPLE_PROJECTS } from '@/lib/exampleProjects'
 import '../projects/projects.css'
 
 export const metadata = {
@@ -52,6 +53,18 @@ export default async function OpenProjectsPage({ searchParams }) {
           <div className="projects-grid">
             {projects.map(p => <ProjectCard key={p.id} project={p} />)}
           </div>
+        )}
+
+        {!search && (
+          <section className="examples" aria-labelledby="example-projects-title">
+            <h2 id="example-projects-title" className="examples__title">Example projects</h2>
+            <p className="examples__note">
+              Samples showing what a project brief looks like. They aren&apos;t real projects and can&apos;t be applied to.
+            </p>
+            <div className="projects-grid">
+              {EXAMPLE_PROJECTS.map(p => <ProjectCard key={p.title} project={p} example />)}
+            </div>
+          </section>
         )}
       </div>
     </div>
