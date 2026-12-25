@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { escapeLike } from '@/lib/search'
 import { FOCUS, focusSlug, focusFromSlug } from '@/lib/site'
+import { EXAMPLE_TEAMS } from '@/lib/exampleTeams'
 import '../../teams/teams.css'
 
 // /hire → every public team; /hire/design-teams → one focus area
@@ -39,6 +40,7 @@ export default async function HirePage({ params, searchParams }) {
   if (search) query = query.ilike('name', `%${escapeLike(search)}%`)
   const { data: teams, error } = await query
   const path = key ? `/hire/${focusSlug(key)}` : '/hire'
+  const examples = search ? [] : EXAMPLE_TEAMS.filter(t => !key || t.focus_area === key)
 
   return (
     <div className="collectives-page">
@@ -94,6 +96,31 @@ export default async function HirePage({ params, searchParams }) {
               )
             })}
           </div>
+        )}
+
+        {examples.length > 0 && (
+          <section className="example-teams" aria-labelledby="example-teams-title">
+            <h2 id="example-teams-title" className="example-teams__title">Example teams</h2>
+            <p className="example-teams__note">
+              Samples showing what a team profile looks like. They aren&apos;t real teams and can&apos;t be hired.
+            </p>
+            <div className="collectives-grid">
+              {examples.map(t => (
+                <div key={t.name} className="collective-card collective-card--example">
+                  <div className="collective-card__avatar">{t.name[0]}</div>
+                  <div className="collective-card__body">
+                    <h3 className="collective-card__name">{t.name}</h3>
+                    <p className="collective-card__desc">{t.description}</p>
+                    <div className="collective-card__meta">
+                      <span className="badge badge--warning">Example</span>
+                      <span className="badge badge--neutral">{FOCUS[t.focus_area]}</span>
+                      <span className="collective-card__members">{t.members} members</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
       </div>
     </div>
