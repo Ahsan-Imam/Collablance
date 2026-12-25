@@ -1,0 +1,51 @@
+.report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--cl-text-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.report-link:hover { color: var(--cl-text); text-decoration: underline; }
+
+/* Padding lives on the body so a click on the dialog itself is a backdrop click */
+.report-dialog {
+  padding: 0;
+  border: 1.5px solid var(--cl-border);
+  border-radius: var(--radius-xl);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  width: min(440px, calc(100vw - 2rem));
+  margin: auto;
+}
+
+.report-dialog::backdrop { background: rgb(15 23 42 / 0.45); }
+
+.report-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.report-dialog__body form { display: flex; flex-direction: column; gap: var(--space-sm); }
+.report-dialog__title { font-size: 1.125rem; }
+.report-dialog__note { color: var(--cl-text-secondary); font-size: 0.875rem; }
+.report-dialog__reasons { border: none; display: flex; flex-direction: column; gap: 6px; margin: var(--space-xs) 0; }
+
+.report-dialog__reason {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.report-dialog__label { font-weight: 600; font-size: 0.875rem; }
+.report-dialog__error { color: #b91c1c; font-size: 0.875rem; }
+.report-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-sm); }

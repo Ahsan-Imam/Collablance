@@ -10,6 +10,7 @@ export default function AdminLayout({ children }) {
         <Link href="/admin">Disputes and money</Link>
         <Link href="/admin/projects">Projects</Link>
         <Link href="/admin/users">Users</Link>
+        <Link href="/admin/reports">Reports</Link>
         <Link href="/admin/status">Go-live status</Link>
       </nav>
       {children}

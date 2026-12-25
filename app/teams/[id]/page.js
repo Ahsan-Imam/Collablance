@@ -6,6 +6,9 @@ import TeamClient from './TeamClient'
 import '../teams.css'
 import './team.css'
 import Icon from '@/components/Icon/Icon'
+import { getTrustBadges } from '@/lib/trust'
+import TrustBadges from '@/components/TrustBadges/TrustBadges'
+import ReportButton from '@/components/ReportButton/ReportButton'
 
 async function loadTeam(supabase, id) {
   const { data } = await supabase
@@ -40,10 +43,11 @@ export default async function TeamPage({ params }) {
   if (!team.is_public) redirect(`/auth/login?redirect=/teams/${id}`)
 
   const memberIds = team.collective_members.map(m => m.user_id)
-  const [{ data: profiles }, { data: reviews }, { count: completed }] = await Promise.all([
+  const [{ data: profiles }, { data: reviews }, { count: completed }, badges] = await Promise.all([
     supabase.from('profiles').select('id, full_name, skills, location').in('id', memberIds),
     supabase.from('reviews').select('id, rating, comment, created_at').eq('collective_id', id).eq('direction', 'client_to_team').order('created_at', { ascending: false }),
     supabase.from('projects').select('id', { count: 'exact', head: true }).eq('collective_id', id).eq('status', 'completed'),
+    getTrustBadges(supabase, memberIds),
   ])
   const profileById = Object.fromEntries((profiles || []).map(p => [p.id, p]))
   const ratings = reviews || []
@@ -71,6 +75,7 @@ export default async function TeamPage({ params }) {
           <div className="collective-detail__owner-actions">
             <Link href="/auth/signup?role=client" className="btn btn--primary" id="team-hire-cta">Hire this team</Link>
             <Link href={`/auth/login?redirect=/teams/${id}`} className="btn btn--ghost btn--sm">Invited? Log in to join</Link>
+            <ReportButton targetType="team" targetId={id} loggedIn={false} />
           </div>
         </div>
 
@@ -88,6 +93,7 @@ export default async function TeamPage({ params }) {
                     <span className="member-item__sub">
                       {[p?.skills?.slice(0, 4).join(', '), p?.location].filter(Boolean).join(' · ') || 'Team member'}
                     </span>
+                    <TrustBadges badges={badges[m.user_id]} size="sm" />
                   </div>
                 </Link>
               )

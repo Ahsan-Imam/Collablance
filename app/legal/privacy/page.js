@@ -63,9 +63,10 @@ export default function PrivacyPage() {
           <ul>
             <li>Active account data is retained for the lifetime of your account</li>
             <li>Project data is retained for <strong>3 years</strong> after project completion for dispute resolution purposes</li>
-            <li>Deleted account data is removed within 30 days of deletion request</li>
+            <li>When you delete your account, your profile (name, bio, skills, location, links) and your email address are removed immediately, and you leave all your teams</li>
+            <li>Records shared with other people (projects, messages, signed contracts, payments and reviews) are kept under &ldquo;Deleted user&rdquo; for the 3-year period above, so the other side keeps their records and disputes can still be resolved</li>
             <li>Unverified accounts are automatically deleted after 30 days</li>
-            <li>A confirmation email is sent when your data deletion request is processed</li>
+            <li>The confirmation that your account was deleted is shown on screen when you delete it</li>
           </ul>
         </div>
 
@@ -73,9 +74,9 @@ export default function PrivacyPage() {
           <h2>5. Your Rights</h2>
           <p>Under the Digital Personal Data Protection Act 2023 (DPDPA) and applicable Indian law, you have the right to:</p>
           <ul>
-            <li><strong>Access:</strong> Request a copy of all personal data we hold about you</li>
-            <li><strong>Correction:</strong> Request correction of inaccurate personal data</li>
-            <li><strong>Deletion:</strong> Request deletion of your personal data and account</li>
+            <li><strong>Access:</strong> Get a copy of your personal data. Use <strong>Download my data</strong> on your Profile page</li>
+            <li><strong>Correction:</strong> Correct inaccurate personal data, by editing your Profile or contacting us</li>
+            <li><strong>Deletion:</strong> Delete your account and personal data. Use <strong>Delete account</strong> on your Profile page</li>
             <li><strong>Grievance redressal:</strong> File a complaint with our Data Protection Officer</li>
           </ul>
           <p>
