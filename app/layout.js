@@ -35,8 +35,8 @@ export const metadata = {
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
-  // The HTML-tag code from Google Search Console
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  // Google Search Console ownership check; public by design
+  verification: { google: "DOlpBNiwG-xqkXMQy-gpC0mQkaiLHrwGoPKbxBUkWls" },
 };
 
 export default function RootLayout({ children }) {
