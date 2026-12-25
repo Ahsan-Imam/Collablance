@@ -49,6 +49,8 @@
 }
 
 .footer__heading {
+  font-family: inherit;
+  line-height: inherit;
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
