@@ -42,7 +42,7 @@ export default function CookieConsent() {
             We use essential cookies for authentication and platform operation. 
             Analytics cookies help us improve CollabLance — we use privacy-friendly 
             analytics only. No advertising or tracking cookies ever.{' '}
-            <a href="/legal/cookies" className="cookie-banner__link">Learn more</a>
+            <a href="/legal/cookies" className="cookie-banner__link">Read our cookie policy</a>
           </p>
         </div>
       </div>

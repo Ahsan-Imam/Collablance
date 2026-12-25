@@ -25,7 +25,7 @@ export default function Footer() {
 
           {/* Platform */}
           <div className="footer__section">
-            <h4 className="footer__heading">Platform</h4>
+            <h2 className="footer__heading">Platform</h2>
             <ul className="footer__links">
               <li><Link href="/auth/signup" id="footer-signup">Get Started</Link></li>
               <li><Link href="/hire" id="footer-teams">Browse Teams</Link></li>
@@ -38,7 +38,7 @@ export default function Footer() {
 
           {/* Legal — must be accessible without login per guardrails */}
           <div className="footer__section">
-            <h4 className="footer__heading">Legal</h4>
+            <h2 className="footer__heading">Legal</h2>
             <ul className="footer__links">
               <li><Link href="/legal/terms" id="footer-terms">Terms of Service</Link></li>
               <li><Link href="/legal/privacy" id="footer-privacy">Privacy Policy</Link></li>
@@ -51,7 +51,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="footer__section">
-            <h4 className="footer__heading">Contact</h4>
+            <h2 className="footer__heading">Contact</h2>
             <ul className="footer__links">
               <li><a href="mailto:support@collablance.in" id="footer-email">support@collablance.in</a></li>
               <li><span className="footer__text">Pune, Maharashtra, India</span></li>
