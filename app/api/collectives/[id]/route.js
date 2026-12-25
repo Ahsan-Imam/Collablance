@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { getTrustBadges } from '@/lib/trust'
 import { NextResponse } from 'next/server'
 
 // GET /api/collectives/[id]
@@ -26,7 +27,8 @@ export async function GET(request, { params }) {
     if (profErr) return NextResponse.json({ error: profErr.message }, { status: 500 })
 
     const byId = Object.fromEntries(profiles.map(p => [p.id, p]))
-    data.collective_members = data.collective_members.map(m => ({ ...m, profiles: byId[m.user_id] || null }))
+    const badges = await getTrustBadges(supabase, userIds)
+    data.collective_members = data.collective_members.map(m => ({ ...m, profiles: byId[m.user_id] || null, badges: badges[m.user_id] || null }))
   }
 
   return NextResponse.json({ data })

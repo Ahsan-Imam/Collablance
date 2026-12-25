@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { canMoveProject } from '@/lib/projectAcceptance'
+import { getTrustBadges } from '@/lib/trust'
 import { NextResponse } from 'next/server'
 
 const STATUSES = ['open', 'in_progress', 'completed', 'cancelled']
@@ -19,13 +20,12 @@ export async function GET(request, { params }) {
   if (!data) return NextResponse.json({ error: 'Project not found' }, { status: 404 })
 
   // projects.owner_id references auth.users, not profiles — fetch the owner separately
-  const { data: owner } = await supabase
-    .from('profiles')
-    .select('id, full_name, avatar_url, location, skills')
-    .eq('id', data.owner_id)
-    .maybeSingle()
+  const [{ data: owner }, badges] = await Promise.all([
+    supabase.from('profiles').select('id, full_name, avatar_url, location, skills').eq('id', data.owner_id).maybeSingle(),
+    getTrustBadges(supabase, [data.owner_id]),
+  ])
 
-  return NextResponse.json({ data: { ...data, owner: owner || null } })
+  return NextResponse.json({ data: { ...data, owner: owner || null, owner_badges: badges[data.owner_id] || null } })
 }
 
 // PATCH /api/projects/[id] — update (owner only)

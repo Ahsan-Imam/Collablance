@@ -11,6 +11,8 @@ import NdaSection from '@/components/NdaSection/NdaSection'
 import '../projects.css'
 import './project.css'
 import Icon from '@/components/Icon/Icon'
+import TrustBadges from '@/components/TrustBadges/TrustBadges'
+import ReportButton from '@/components/ReportButton/ReportButton'
 
 const STATUS_LABELS = { open: 'Open', in_progress: 'In Progress', completed: 'Completed', cancelled: 'Cancelled' }
 const STATUS_COLORS = { open: '#059669', in_progress: '#d97706', completed: '#6366f1', cancelled: '#dc2626' }
@@ -639,6 +641,7 @@ export default function ProjectDetailPage() {
             <span className="project-detail__status" style={{ color: STATUS_COLORS[project.status] }}>
               ● {STATUS_LABELS[project.status] || project.status}
             </span>
+            {userId && !isOwner && <div><ReportButton targetType="project" targetId={project.id} /></div>}
           </div>
         </div>
 
@@ -679,6 +682,7 @@ export default function ProjectDetailPage() {
                 <span className="avatar avatar--sm">{ownerName[0].toUpperCase()}</span>
                 {isOwner ? `${ownerName} (you)` : ownerName}
               </span>
+              <TrustBadges badges={project.owner_badges} size="sm" />
             </Fact>
             <Fact label="Posted on">{formatDate(project.created_at)}</Fact>
             {project.updated_at && project.updated_at !== project.created_at && (

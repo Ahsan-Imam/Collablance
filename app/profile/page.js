@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useRole } from '@/lib/hooks/useRole'
 import AddRoleButton from '@/components/AddRoleButton/AddRoleButton'
 import PayoutDetails from '@/components/PayoutDetails/PayoutDetails'
+import AccountSettings from '@/components/AccountSettings/AccountSettings'
 import './profile.css'
 
 const SKILL_OPTIONS = [
@@ -333,6 +334,7 @@ export default function ProfilePage() {
           </div>
         </form>
         {hasFreelancer && <PayoutDetails />}
+        <AccountSettings />
       </div>
     </div>
   )

@@ -1,17 +1,20 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { getTrustBadges } from '@/lib/trust'
+import TrustBadges from '@/components/TrustBadges/TrustBadges'
+import ReportButton from '@/components/ReportButton/ReportButton'
 import '../../teams/teams.css'
 import '../../teams/[id]/team.css'
 
 async function loadProfile(supabase, id) {
   const { data } = await supabase
     .from('profiles')
-    .select('id, full_name, bio, location, portfolio_url, experience_years, skills, is_freelancer')
+    .select('id, full_name, bio, location, portfolio_url, experience_years, skills, is_freelancer, deleted_at')
     .eq('id', id)
     .maybeSingle()
   // Client-only accounts have no public freelancer profile
-  return data?.is_freelancer && data.full_name ? data : null
+  return data?.is_freelancer && data.full_name && !data.deleted_at ? data : null
 }
 
 export async function generateMetadata({ params }) {
@@ -31,10 +34,11 @@ export default async function PublicProfilePage({ params }) {
   const profile = await loadProfile(supabase, id)
   if (!profile) notFound()
 
-  const { data: memberships } = await supabase
-    .from('collective_members')
-    .select('role, collectives(id, name, avatar_initial, is_public)')
-    .eq('user_id', id)
+  const [{ data: memberships }, badges, { data: { user } }] = await Promise.all([
+    supabase.from('collective_members').select('role, collectives(id, name, avatar_initial, is_public)').eq('user_id', id),
+    getTrustBadges(supabase, [id]),
+    supabase.auth.getUser(),
+  ])
   const teams = (memberships || []).map(m => m.collectives).filter(t => t?.is_public)
   // Only link out to real web addresses — the URL is user-supplied
   const portfolio = /^https?:\/\//i.test(profile.portfolio_url || '') ? profile.portfolio_url : null
@@ -55,7 +59,9 @@ export default async function PublicProfilePage({ params }) {
                 <span className="badge badge--neutral">{profile.experience_years} year{profile.experience_years === 1 ? '' : 's'} experience</span>
               )}
               {portfolio && <a href={portfolio} target="_blank" rel="nofollow noopener noreferrer" className="badge badge--primary">Portfolio ↗</a>}
+              <TrustBadges badges={badges[id]} />
             </div>
+            {user?.id !== id && <ReportButton targetType="user" targetId={id} loggedIn={!!user} />}
           </div>
         </div>
 

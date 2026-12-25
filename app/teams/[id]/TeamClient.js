@@ -7,6 +7,8 @@ import { createClient } from '@/lib/supabase/client'
 import '../teams.css'
 import './team.css'
 import Icon from '@/components/Icon/Icon'
+import TrustBadges from '@/components/TrustBadges/TrustBadges'
+import ReportButton from '@/components/ReportButton/ReportButton'
 
 const FOCUS_LABELS = {
   web_development: 'Web Dev', mobile_development: 'Mobile',
@@ -209,6 +211,7 @@ export default function TeamDetailPage() {
               )}
               {!collective.is_public && <span className="badge badge--warning">Private</span>}
             </div>
+            {!isMember && <ReportButton targetType="team" targetId={collective.id} />}
           </div>
           {isOwner && (
             <div className="collective-detail__owner-actions">
@@ -266,6 +269,7 @@ export default function TeamDetailPage() {
                       <span className="member-item__sub">
                         {ROLE_LABELS[m.role] || m.role}{m.profiles?.location ? ` · ${m.profiles.location}` : ''}
                       </span>
+                      <TrustBadges badges={m.badges} size="sm" />
                     </div>
                     {isOwner && !isSelf && (
                       <button

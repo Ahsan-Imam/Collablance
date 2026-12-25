@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { addRole, switchRole, ROLE_CHANGED_EVENT, ROLE_HOME } from '@/lib/roles'
 import Icon from '@/components/Icon/Icon'
+import NotificationBell from '@/components/NotificationBell/NotificationBell'
 import LogoutDialog from '@/components/LogoutDialog/LogoutDialog'
 import './Navbar.css'
 
@@ -190,6 +191,7 @@ export default function Navbar() {
                         : `Become a ${otherRole}`}
                   </button>
                 )}
+                <NotificationBell />
                 <Link href="/profile" className="navbar__avatar" id="nav-profile">
                   <span className="avatar avatar--sm">
                     {user.email?.[0]?.toUpperCase() || 'U'}
