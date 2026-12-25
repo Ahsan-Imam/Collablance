@@ -40,7 +40,7 @@ npm test   # money maths, webhook signature check, milestone status rules
 
 ### Optional services
 
-All off until their env vars are set (see `.env.example`): email notifications (Resend: `RESEND_API_KEY`, `EMAIL_FROM`), analytics (Plausible: `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`), payments (`PAYMENTS_ENABLED`).
+All off until their env vars are set (see `.env.example`): email notifications (Resend: `RESEND_API_KEY`, `EMAIL_FROM`), payments (`PAYMENTS_ENABLED`). Analytics use Vercel Web Analytics: turn it on in Vercel → Project → Analytics, and it loads only after "Accept All".
 
 ### Admins and disputes
 
