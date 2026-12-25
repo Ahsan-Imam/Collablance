@@ -56,7 +56,8 @@ export async function POST(request, { params }) {
 
   if (error) {
     if (error.code === '23505') return NextResponse.json({ error: 'They already have a pending invite from this team' }, { status: 409 })
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    // P0001: the database refused the invite (see guard_invite_insert)
+    return NextResponse.json({ error: error.message }, { status: error.code === 'P0001' ? 400 : 500 })
   }
   after(() => notify([invitedUserId], 'You have a team invite on CollabLance', 'A team invited you to join. Accept or decline it in your Inbox.', '/inbox'))
   return NextResponse.json({ data }, { status: 201 })

@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { FOCUS_KEYWORDS } from '@/lib/focusKeywords'
 import { vectorsEnabled, syncVectors, searchVectors } from '@/lib/ai/vectors'
+import { platformAdminIds } from '@/lib/platformAdmins'
 import { NextResponse } from 'next/server'
 
 // GET /api/collectives/[id]/recommendations
@@ -77,7 +78,9 @@ export async function GET(request, { params }) {
     .limit(60)
   if (freelErr) return NextResponse.json({ error: freelErr.message }, { status: 500 })
 
-  const candidates = (freelancers || []).filter((f) => !memberIds.has(f.id) && f.id !== user.id)
+  // Platform admin accounts are never suggested as someone to invite
+  const adminIds = await platformAdminIds()
+  const candidates = (freelancers || []).filter((f) => !memberIds.has(f.id) && f.id !== user.id && !adminIds.has(f.id))
   // Only profiles with something to match on are worth ranking
   const describable = candidates.filter((f) => f.skills?.length || f.bio)
   const scoredFreelancers = await rankByMeaning('profiles', teamText, describable,
