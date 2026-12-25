@@ -578,3 +578,8 @@ h1, h2, h3 {
   outline: 2px solid var(--cl-primary-600);
   outline-offset: 2px;
 }
+
+/* Labelled sample listings (/hire, /open-projects) — lib/exampleTeams.js, lib/exampleProjects.js */
+.examples { margin-top: var(--space-3xl); }
+.examples__title { font-size: 1.25rem; margin-bottom: var(--space-xs); }
+.examples__note { color: var(--cl-text-secondary); margin-bottom: var(--space-lg); }

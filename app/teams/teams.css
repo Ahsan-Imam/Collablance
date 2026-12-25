@@ -123,8 +123,5 @@
 }
 
 /* Example (sample) teams on /hire — labelled, not clickable */
-.example-teams { margin-top: var(--space-3xl); }
-.example-teams__title { font-size: 1.25rem; margin-bottom: var(--space-xs); }
-.example-teams__note { color: var(--cl-text-secondary); margin-bottom: var(--space-lg); }
 .collective-card--example { border-style: dashed; }
 .collective-card--example:hover { border-color: var(--cl-border); }

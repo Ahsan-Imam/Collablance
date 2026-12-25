@@ -6,20 +6,30 @@ import Icon from '@/components/Icon/Icon'
 export const STATUS_LABELS = { open: 'Open', in_progress: 'In Progress', completed: 'Completed', cancelled: 'Cancelled' }
 export const STATUS_COLORS = { open: '#059669', in_progress: '#d97706', completed: '#6366f1', cancelled: '#dc2626' }
 
-export default function ProjectCard({ project }) {
+// example: a labelled sample brief, rendered without a link or status
+export default function ProjectCard({ project, example = false }) {
   const budgetStr = project.budget_min && project.budget_max
     ? `₹${Number(project.budget_min).toLocaleString()} – ₹${Number(project.budget_max).toLocaleString()}`
     : project.budget_min
       ? `From ₹${Number(project.budget_min).toLocaleString()}`
       : 'Budget TBD'
 
+  const Wrap = example ? 'div' : Link
+  const wrapProps = example
+    ? { className: 'project-card project-card--example' }
+    : { href: `/projects/${project.id}`, className: 'project-card animate-fade-in-up', id: `project-${project.id}` }
+
   return (
-    <Link href={`/projects/${project.id}`} className="project-card animate-fade-in-up" id={`project-${project.id}`}>
+    <Wrap {...wrapProps}>
       <div className="project-card__header">
         <h3 className="project-card__title">{project.title}</h3>
-        <span className="project-card__status" style={{ color: STATUS_COLORS[project.status] }}>
-          ● {STATUS_LABELS[project.status] || project.status}
-        </span>
+        {example ? (
+          <span className="badge badge--warning">Example</span>
+        ) : (
+          <span className="project-card__status" style={{ color: STATUS_COLORS[project.status] }}>
+            ● {STATUS_LABELS[project.status] || project.status}
+          </span>
+        )}
       </div>
       <p className="project-card__desc">{project.description}</p>
       <div className="project-card__meta">
@@ -41,6 +51,6 @@ export default function ProjectCard({ project }) {
           )}
         </div>
       )}
-    </Link>
+    </Wrap>
   )
 }
